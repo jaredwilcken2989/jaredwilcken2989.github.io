@@ -194,9 +194,12 @@ This project has helped me connect circuit theory with physical implementation a
 ## BYU AIMS
 ![BYU Statue](/images/ecen-340/byu_aims.png)
 
-* **Spiritually Strengthening:**
-* **Intellectually Enlarging:**
-* **Character Building:**
+### Spiritually Strengthening
+Being a part of this class has been spiritually strengthening to me in a number of different ways. First, I've come to appreciate my connection with God more through difficult times. I've felt confidence and security in being grounded in a set of religious beliefs. I've also felt inspiration at times that has helped me complete projects. Lastly, I've come to appreciate my divine worth as a son of God more, knowing that this class is just a small snapshot of the learning that I will continue to do in this life and into eternity.
+### Intellectually Enlarging
+This class has been intellectually enlarging because it has greatly grown my confidence in the design process. I've gained more tools to take things from theory to simulations to physical implementation, all the way to fabrication. Actually implementing this process through the laser tag board has been very enlightening. I feel like I have learned how to learn more, and my understanding has expanded.
+### Character Building
+This class has been beneficial for me because it's been very humbling. I realize that while I am a very capable engineer, I am far from the best, and that's OK. My goal isn't to be the best engineer, but to be a good human being who contributes to my God, my family, and my company. And perhaps a more important attribute than being the best academically is kindness. Being able to work as a team and slow down to love people often goes a lot farther than simply understanding deep conceptual issues. This class has taught me to never let a problem to be solved become more important than a person to be loved.
 * **Leading to Lifelong Learning and Service:** Throughout my time in this class, I've been continually amazed and impressed by my classmates. During junior year, everyone has so many commitments. However, I've seen so many classmates stop what they are doing to tutor me. This is one of the primary reasons why I have been successful this year. In turn, I've tried to emmulate their actions. I've enjoyed turtoring my friends in their sophmore classes. I'm realizing that a fulfilling life is marked by having an outward focus.
 
 ## AI Assistance Disclosure
