@@ -19,8 +19,6 @@ My partner, Caden Smith, reviewed my PCB design. Then, we worked together to sol
 
 ### SPICE Simulation (Receiver Only)
 
-<!-- IMAGE PLACEHOLDER 1: Replace the filename below with your SPICE screenshot. -->
-
 ![SPICE simulation of filter circuit](/images/ecen-340/filter-spice.jpg)
 ![SPICE simulation Graphs](/images/ecen-340/spice-simulation-graphs.jpg)
 
@@ -30,9 +28,9 @@ My partner, Caden Smith, reviewed my PCB design. Then, we worked together to sol
 
 * **Objective:** Reduce noise from the power supply and surrounding environment while amplifying desired player frequencies.
 * **My contribution:** I spent at least 15 hours developing and revising the receiver circuit in SPICE. I adjusted the filter corner frequencies to improve the passband and later changed component values to make the design practical to build.
-* **Design approach:** Combined a voltage divider with two active band-pass filters and an additional high-pass filter to shape the circuit's frequency response.
+* **Design approach:** Used two amplification stages with high-pass and low-pass filtering. I also experimented with an additional output high-pass filter before removing it to simplify the final design.
 * **Simulation:** Tested the circuit using multiple noise sources and analyzed the resulting signal. The simulated signal had a peak-to-peak voltage 0.4 V greater than that of the noise, which was greater than the 200mV requirement.
-* **Revision:** I later adjusted several component values to make the circuit practical to build, including changing a 47 mF capacitor to 1 mF. This isn't shown in the simulation above, but we ultimately used 1 mF capacitors.
+* **Revision:** I later adjusted several component values to make the circuit practical to build, including changing a 47 mF capacitor to 1 mF. This change isn't shown in the simulation above, but we used the revised capacitor values in our final physical circuit.
 * **Key takeaway:** A receiver must account for source and environment noise while still amplifying the signal of interest.
 
 ### Breadboard Implementation and Testing
@@ -199,11 +197,11 @@ Furthermore, I made my individual contributions clearer throughout the portfolio
 ### Spiritually Strengthening
 Being a part of this class has been spiritually strengthening to me in a number of different ways. First, I've come to appreciate my connection with God more through difficult times. I've felt confidence and security in being grounded in a set of religious beliefs. I've also felt inspiration at times that has helped me complete projects. Lastly, I've come to appreciate my divine worth as a son of God more, knowing that this class is just a small snapshot of the learning that I will continue to do in this life and into eternity.
 ### Intellectually Enlarging
-This class has been intellectually enlarging because it has greatly grown my confidence in the design process. I've gained more tools to take things from theory to simulations to physical implementation, all the way to fabrication. Actually implementing this process through the laser tag board has been very enlightening. For example, I've learned specific tools on how to troubleshoot SPICE simulations during the laser-tag lab. I've also learned how to use physical instrumentation to troublshoot circuits. All in all, I feel like I have learned how to learn more, and my understanding has expanded.
+This class has been intellectually enlarging because it has greatly grown my confidence in the design process. I've gained more tools to take things from theory to simulations to physical implementation, all the way to fabrication. Actually implementing this process through the laser tag board has been very enlightening. For example, I've learned specific tools on how to troubleshoot SPICE simulations during the laser-tag lab. I've also learned how to use physical instrumentation to troubleshoot circuits. All in all, I feel like I have learned how to learn more, and my understanding has expanded.
 ### Character Building
 This class has been beneficial for me because it's been very humbling. I realize that while I am a very capable engineer, I am far from the best, and that's OK. My goal isn't to be the best engineer, but to be a good human being who contributes to my God, my family, and my company. And perhaps a more important attribute than being the best academically is kindness. Being able to work as a team and slow down to love people often goes a lot farther than simply understanding deep conceptual issues. This class has taught me to never let a problem to be solved become more important than a person to be loved.
 ### Leading to Lifelong Learning and Service 
-Throughout my time in this class, I've been continually amazed and impressed by my classmates. During junior year, everyone has so many commitments. However, I've seen so many classmates stop what they are doing to tutor me. This is one of the primary reasons why I have been successful this year. In turn, I've tried to emmulate their actions. I've enjoyed turtoring my friends in their sophmore classes. I'm realizing that a fulfilling life is marked by having an outward focus.
+Throughout my time in this class, I've been continually amazed and impressed by my classmates. During junior year, everyone has so many commitments. However, I've seen so many classmates stop what they are doing to tutor me. This is one of the primary reasons why I have been successful this year. In turn, I've tried to emulate their actions. I've enjoyed tutoring my friends in their sophomore classes. I'm realizing that a fulfilling life is marked by having an outward focus.
 
 ## AI Assistance Disclosure
 
