@@ -107,7 +107,7 @@ Our breadboard achieved a signal-minus-noise magnitude of 0.333 V and a flatness
 
 ### Final PCB Assembly (Front)
 
-![Front of assembled PCB](/images/ecen-340/pcb_soldered_front.jpg)
+![Front of assembled PCB](/images/ecen-340/pcb_soldered_front.JPG)
 
 *Figure 7. Front of our assembled PCB after soldering the components.*
 
@@ -153,7 +153,7 @@ Our receiver passed the required signal-strength and flatness tests. I was espec
 
 ### Final PCB Assembly (Back)
 
-![Back of assembled PCB](/images/ecen-340/pcb_soldered_back.jpg)
+![Back of assembled PCB](/images/ecen-340/pcb_soldered_back.JPG)
 
 *Figure 9. Back of our assembled PCB showing the soldered components and connections.*
 
