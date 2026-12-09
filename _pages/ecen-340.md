@@ -13,7 +13,9 @@ This page documents selected circuit design and laboratory projects completed in
 
 ### Overview
 
-For this project, I designed and simulated a filter circuit using SPICE, then worked with physical circuit implementation and testing. Then, we moved to PCB design with KiCad. The project involves analyzing circuit behavior, evaluating design choices, and comparing theoretical expectations with practical results.
+For this project, I designed and simulated an optical receiver circuit using SPICE. After testing the design on a breadboard, I created the KiCad schematic and PCB layout that our group ultimately used for manufacturing.
+
+My partner, Caden Smith, reviewed my PCB design. Then, we worked together to solder and test two boards. This project helped me better understand how a circuit progresses from simulation to a working physical design.
 
 ### SPICE Simulation (Reciever Only)
 
@@ -22,64 +24,151 @@ For this project, I designed and simulated a filter circuit using SPICE, then wo
 ![SPICE simulation of filter circuit](/images/ecen-340/filter-spice.jpg)
 ![SPICE simulation Graphs](/images/ecen-340/spice-simulation-graphs.jpg)
 
-*Figure 1. SPICE schematic and simulation of the filter circuit.*
+*Figure 1. SPICE receiver schematic and simulated frequency response.*
 
 **Design and analysis**
 
-* **Objective:** Reduce noise from the power supply and surrounding environment while amplifying frequencies associated with the desired signal.
+* **Objective:** Reduce noise from the power supply and surrounding environment while amplifying desired player frequencies.
 * **Design approach:** Combined a voltage divider with two active band-pass filters and an additional low-pass filter to shape the circuit's frequency response.
 * **Simulation:** Tested the circuit using multiple noise sources and analyzed the resulting signal. The simulated signal had a peak-to-peak voltage 0.4 V greater than that of the noise, which was greater than the 200mV requirement.
+* **Revision:** I later adjusted several component values to make the circuit practical to build, including changing a 47 mF capacitor to 1 mF. This isn't shown in the simulation above, but we ultimately used 1 mF capacitors.
 * **Key takeaway:** A reciever must account for source and environment noise while still amplifying the signal of interest.
 
-### Physical Circuit Implementation
+### Breadboard Implementation and Testing
 
-<!-- IMAGE PLACEHOLDER 2: Replace the filename below with your breadboard photo. -->
+![Breadboard implementation of receiver and transmitter](/images/ecen-340/reciever_transmitter_breadboard.jpg)
 
-![Breadboard implementation of filter circuit](/images/ecen-340/reciever_transmitter_breadboard.jpg)
-
-*Figure 2. Breadboard Implementation and Hardware Testing for both reciever and transmitter.*
+*Figure 2. Breadboard implementation of the laser-tag receiver and transmitter.*
 
 **Design and Testing**
 
-* **Objective:** Build and test the laser tag transmitter and receiver circuits on a breadboard.
-* **Implementation:** Built the receiver circuit across two breadboards using MCP6002 operational amplifiers, resistors, capacitors, and a photodiode. The transmitter required surface-mount soldering an LED driver chip onto a breakout board.
-* **Receiver testing:** Used an oscilloscope and FFT analysis to test signals at 1250 Hz, 2000 Hz, and 3636 Hz. At a sampling rate of 100 kHz, we measured a signal-to-noise difference of 0.333 V, passing the requirement of at least 100 mV.
-* **Transmitter testing:** Measured an LED current magnitude of approximately 77.6 mA at 2000 Hz using oscilloscope data and FFT analysis.
-* **Troubleshooting:** Reciever: we didn’t see any signal come through until we repositioned our photodiode current-to-voltage component. Transmitter: our transmitter didn't initially produce enough current. This is because we had a faulty LED component.
-* **Key takeaway:** Building the circuit showed me that a working simulation doesn't always translate directly to physical hardware. Testing and troubleshooting are just as important as the circuit design itself.
+* **Objective:** Build and test the receiver and transmitter circuits on a breadboard.
+* **Implementation:** We built the receiver across two breadboards using MCP6002 operational amplifiers and a photodiode. The transmitter required surface-mount soldering an LED driver chip onto a breakout board.
+* **Receiver testing:** We tested the receiver at 1250 Hz, 2000 Hz, and 3636 Hz using oscilloscope data and FFT analysis. At a sampling rate of 100 kHz, the receiver achieved a signal-minus-noise magnitude of 0.333 V and a flatness value of 0.353, passing the required tests.
+* **Transmitter testing:** We measured the voltage across a 1 Ω sense resistor. The 2000 Hz FFT voltage-spectrum magnitude was approximately 77.6 mV, corresponding to a current-spectrum magnitude of 77.6 mA through the LED. This is not a measurement of average LED current.
+* **Troubleshooting:** Initially, our receiver wasn't detecting any signal because the photodiode was reversed. We also had to replace a faulty LED in our transmitter.
+* **Key takeaway:** Building the circuit showed me that a working simulation doesn't always translate directly into working hardware. Troubleshooting physical connections was an important part of the process.
+
+![Annotated breadboard receiver FFT](/images/ecen-340/breadboard_receiver_fft.png)
+
+*Figure 3. FFT reconstructed from our original breadboard oscilloscope data (scope_12.csv) using Python. The receiver detected all three player frequencies and achieved a signal-minus-noise magnitude of 0.333 V.*
+
+**Receiver Measurement Calculations**
+
+We used FFT analysis to measure the signal magnitude at each of the three player frequencies. After excluding the desired signals and their harmonics, we identified the largest remaining noise peak.
+
+The signal-minus-noise magnitude was calculated by subtracting the largest noise peak from the weakest player signal:
+
+\[
+V_S - V_N = V_{\text{weakest signal}} - V_{\text{largest noise}}
+\]
+
+We also calculated the flatness across the three player frequencies:
+
+\[
+\text{Flatness} = \frac{V_{\max} - V_{\min}}{V_{\text{avg}}}
+\]
+
+Our breadboard achieved a signal-minus-noise magnitude of 0.333 V and a flatness value of 0.353, below the maximum allowed value of 0.707.
 
 ### KiCad Schematic
 
-<!-- IMAGE PLACEHOLDER 3: Replace the filename below with your kicad schematic. -->
+![KiCad schematic](/images/ecen-340/pcb_schematic.jpg)
 
-![Kicad Schematic](/images/ecen-340/pcb_schematic.jpg)
-
-*Figure 3. KiCad Schematic Design.*
+*Figure 4. Final KiCad schematic used for our manufactured PCB.*
 
 **Design and Analysis**
 
-* **Objective:** Convert our tested laser tag transmitter and receiver circuits into a KiCad schematic for PCB design.
-* **Design approach:** Organized the receiver alongside the LED transmitter circuit while assigning appropriate symbols and footprints.
-* **Design specifications:** Designed around a 3.3 V power supply, with the receiver intended to detect signals across the 1250–3636 Hz frequency range.
-* **Verification:** Checked component connections and power connections before transferring the schematic into the PCB layout.
-* **Key takeaway:** Creating a PCB schematic required more attention to component specifications (like pitch) and physical connections than the original SPICE simulation.
+* **Objective:** Convert our tested receiver and transmitter circuits into a schematic for PCB manufacturing.
+* **My contribution:** I created my own KiCad schematic using the receiver design I had developed in SPICE. Caden reviewed my design, and we decided to use it for our final PCB.
+* **Design approach:** Organized the receiver's amplification and filtering stages alongside the LED transmitter circuit. I also assigned the appropriate component symbols and footprints.
+* **Design specifications:** Designed around a 3.3 V power supply, with the receiver intended to detect player frequencies from 1250 Hz to 3636 Hz.
+* **Verification:** Checked the component connections and pin assignments before transferring the schematic into the PCB layout.
+* **Key takeaway:** Creating the schematic taught me to consider the actual components we would use, rather than only their electrical behavior in simulation.
 
-### PCB Design
+### PCB Design and 3D Rendering
 
-<!-- IMAGE PLACEHOLDER 4: Replace the filename below with your kicab pcb and 3D rendering. -->
+![KiCad PCB layout](/images/ecen-340/pcb.jpg)
 
-![Kicad PCB Design](/images/ecen-340/pcb.jpg)
-![Kicad PCB 3D Rendering](/images/ecen-340/pcb_3d.png)
+*Figure 5. KiCad PCB layout showing component placement and routed copper traces.*
 
-*Figure 4. KiCad PCB Design and 3D Rendering.*
+![KiCad PCB 3D rendering](/images/ecen-340/pcb_3d.png)
+
+*Figure 6. Three-dimensional rendering used to inspect the PCB before manufacturing.*
 
 **PCB Design and Layout**
 
-* **Objective:** Convert our KiCad schematic into a PCB layout that fits inside the laser tag case.
-* **Design approach:** Selected component footprints and arranged components on both sides of the board to connect the transmitter and receiver circuits.
-* **Board specifications and statistics:** Designed a 74 × 32 mm PCB resulting in 33 components and 72 pads, with a minimum trace width of 0.305 mm and minimum clearance of 0.713 mm.
-* **Verification:** Used KiCad's 3D viewer to check the physical layout before preparing the board for fabrication.
-* **Key takeaway:** PCB design taught me to consider physical constraints and trace routing when designing a board.
+* **Objective:** Convert our KiCad schematic into a PCB layout that would fit inside the laser-tag housing.
+* **My contribution:** I designed the PCB layout in KiCad, selecting component footprints and routing the traces. Caden reviewed my layout before we decided to use it for manufacturing.
+* **Board specifications:** Designed a 74 × 32 mm PCB containing 33 components and 72 pads. The minimum trace width was 0.305 mm, and the minimum track clearance was 0.713 mm.
+* **Verification:** Used KiCad's 3D viewer to inspect the physical layout. We then generated the Gerber and drill files, checked their rendering through JLCPCB, and submitted the design for manufacturing.
+* **Key takeaway:** PCB design taught me that physical constraints matter just as much as the electrical connections. Component footprints and trace routing required more attention than I initially expected.
+
+
+### Final PCB Assembly (Front)
+
+![Front of assembled PCB](/images/ecen-340/pcb_soldered_front.jpg)
+
+*Figure 7. Front of our assembled PCB after soldering the components.*
+
+**Assembly and Testing**
+
+* **Objective:** Assemble our manufactured PCB and verify that the receiver worked with the actual components.
+* **My contribution:** I purchased the components based on the values selected during our design process. Caden and I then worked together to solder two boards and check their connections using a multimeter.
+* **Implementation:** We populated the PCB with the required components, including the photodiode and operational amplifiers. We also checked component values before soldering to make sure they were close to our design specifications.
+* **Receiver testing:** Using oscilloscope data and FFT analysis, our final PCB achieved a signal-minus-noise magnitude of 0.335 V and a flatness value of 0.353, passing the required receiver tests.
+* **Key takeaway:** This process helped me understand how important component selection and physical assembly are when converting a design into working hardware.
+
+![Annotated final PCB receiver FFT](/images/ecen-340/pcb_receiver_fft.png)
+
+*Figure 8. FFT reconstructed from our original PCB oscilloscope data (lab4_pcbr11.csv) using Python. The receiver detected all three player frequencies, achieving a signal-minus-noise magnitude of 0.335 V.*
+
+**Final Receiver Measurements**
+
+| Measurement | Result |
+|---|---|
+| Signal at 1250 Hz | 0.669 V |
+| Signal at 2000 Hz | 0.665 V |
+| Signal at 3636 Hz | 0.458 V |
+| Largest noise peak at 6250 Hz | 0.123 V |
+| Signal minus noise | 0.335 V |
+| Flatness | 0.353 |
+| Sampling rate | 100 kHz |
+
+The weakest signal occurred at 3636 Hz. After subtracting the largest noise magnitude, we obtained:
+
+\[
+V_S - V_N = 0.458 - 0.123 = 0.335\text{ V}
+\]
+
+Our flatness was:
+
+\[
+\text{Flatness} =
+\frac{0.669 - 0.458}{(0.669 + 0.665 + 0.458)/3}
+\approx 0.353
+\]
+
+Our receiver passed the required signal-strength and flatness tests. I was especially pleased that our PCB performed almost identically to the breadboard, which achieved a signal-minus-noise magnitude of 0.333 V.
+
+### Final PCB Assembly (Back)
+
+![Back of assembled PCB](/images/ecen-340/pcb_soldered_back.jpg)
+
+*Figure 9. Back of our assembled PCB showing the soldered components and connections.*
+
+**Assembly and Transmitter Testing**
+
+* **Objective:** Complete the PCB assembly and verify that the transmitter operated correctly.
+* **My contribution:** Caden and I soldered the components onto our boards and used a multimeter to check continuity. We then tested the completed circuits using an oscilloscope.
+* **Testing approach:** We measured the voltage across a 1 Ω sense resistor in series with the LED. This allowed us to infer the LED current from the measured voltage.
+* **Transmitter testing:** At 2000 Hz, our FFT analysis showed a voltage-spectrum magnitude of approximately 65.7 mV. With a 1 Ω sense resistor, this corresponds to a current-spectrum magnitude of 65.7 mA. This is the magnitude of the 2000 Hz current component, not the average LED current.
+* **Result:** Our transmitter passed its automated tests. The measured current-spectrum magnitude was lower than the 77.6 mA we observed on the breadboard.
+* **Key takeaway:** I learned that even when two circuits are based on the same design, their measured performance can differ. We noticed variations between LED components, which is something I would investigate further if we revisited the design.
+
+![Final PCB transmitter FFT](/images/ecen-340/pcb_transmitter_fft.png)
+
+*Figure 10. FFT reconstructed from our original transmitter oscilloscope data (msv25.csv) using Python. The 2000 Hz voltage-spectrum magnitude was 65.7 mV across a 1 Ω sense resistor, corresponding to a current-spectrum magnitude of 65.7 mA.*
 
 ## Tools and Technical Skills
 
