@@ -65,9 +65,9 @@ V_S - V_N = V_{\text{weakest signal}} - V_{\text{largest noise}}
 
 We also calculated the flatness across the three player frequencies:
 
-\[
+$$
 \text{Flatness} = \frac{V_{\max} - V_{\min}}{V_{\text{avg}}}
-\]
+$$
 
 Our breadboard achieved a signal-minus-noise magnitude of 0.333 V and a flatness value of 0.353, below the maximum allowed value of 0.707.
 
