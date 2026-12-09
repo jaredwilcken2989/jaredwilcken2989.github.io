@@ -59,9 +59,9 @@ We used FFT analysis to measure the signal magnitude at each of the three player
 
 The signal-minus-noise magnitude was calculated by subtracting the largest noise peak from the weakest player signal:
 
-\[
+$$
 V_S - V_N = V_{\text{weakest signal}} - V_{\text{largest noise}}
-\]
+$$
 
 We also calculated the flatness across the three player frequencies:
 
@@ -137,17 +137,15 @@ Our breadboard achieved a signal-minus-noise magnitude of 0.333 V and a flatness
 
 The weakest signal occurred at 3636 Hz. After subtracting the largest noise magnitude, we obtained:
 
-\[
-V_S - V_N = 0.458 - 0.123 = 0.335\text{ V}
-\]
+$$
+V_S - V_N = 0.458 - 0.123 = 0.335 \text{ V}
+$$
 
 Our flatness was:
 
-\[
-\text{Flatness} =
-\frac{0.669 - 0.458}{(0.669 + 0.665 + 0.458)/3}
-\approx 0.353
-\]
+$$
+\text{Flatness} = \frac{0.669 - 0.458}{(0.669 + 0.665 + 0.458)/3} \approx 0.353
+$$
 
 Our receiver passed the required signal-strength and flatness tests. I was especially pleased that our PCB performed almost identically to the breadboard, which achieved a signal-minus-noise magnitude of 0.333 V.
 
