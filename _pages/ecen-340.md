@@ -172,22 +172,24 @@ Our receiver passed the required signal-strength and flatness tests. I was espec
 
 ## Tools and Technical Skills
 
-* **Circuit simulation:** SPICE for modeling circuit behavior and evaluating designs.
-* **PCB design:** KiCad for schematic capture and printed circuit board design.
-* **Laboratory instrumentation:** Oscilloscope and function generator for applying signals, observing waveforms, and evaluating circuit performance.
-* **Circuit prototyping:** Breadboarding, component selection, measurement, and debugging.
+* **Circuit simulation:** SPICE for circuit modeling, frequency-response analysis, and testing different design choices.
+* **PCB design:** KiCad for schematic capture, component footprint selection, and PCB layout.
+* **Laboratory instrumentation:** Oscilloscope and function generator for circuit testing, along with FFT analysis for measuring signal strength.
+* **Circuit prototyping:** Breadboarding, component selection, and troubleshooting.
+* **PCB assembly:** Through-hole and surface-mount soldering, along with multimeter continuity testing.
 
 ## Design Journey
 
-This project has helped me connect circuit theory and simulation with physical implementation and laboratory measurement.
+This project has helped me connect circuit theory with physical implementation and laboratory testing.
 
-**What I learned:** I learned that simulations don't instantly convert to physical circuit boards. There are multiple stages in the design process and lots of troubleshooting. It is an iterative process.
+**What I Learned:** One of the biggest things I learned was that engineering design is iterative. I spent at least 15 hours trying to get our SPICE simulation to meet the specifications. Even after getting a working simulation, we encountered problems when building the physical circuit. I realized that a successful simulation doesn't necessarily mean the circuit will work when built. There is still a lot of troubleshooting involved.
 
-**New Skills:** Through ECEN 340, I've learned how to simulate circuits in SPICE, build and troubleshoot them on a breadboard, and use KiCad to create schematics and PCB layouts. These are all skills that I've developed since the beginning of the semester. 
+**New Skills:** Through EC EN 340, I've learned how to simulate circuits in SPICE and troubleshoot them on a breadboard. I've also learned how to use KiCad to design a PCB and prepare it for manufacturing. At the beginning of the semester, I had very little experience with this process. Now, I've been able to take a circuit from simulation all the way to a working PCB.
 
-**Utilizing Feedback:** Based on feedback from my first portfolio checkpoint, I also added quantitative measurements and testing details to better demonstrate our circuit's performance.
+**Utilizing Feedback:** Based on feedback from my portfolio checkpoints, I added more quantitative measurements to demonstrate our circuit's performance. I also included annotated FFT plots from our oscilloscope data. In addition, I clarified my individual contributions so that employers could better understand what I worked on.
 
-**Next Steps:** Once our PCB's arrive from JLC, we will solder in our components and test our circuits performance using the same methods we used for the breadboard circuits.
+**Final Reflection:** I was especially pleased that our final PCB performed almost identically to our breadboard. Our receiver achieved a signal-minus-noise magnitude of 0.335 V and passed the required tests. More importantly, I've gained confidence in my ability to work through engineering problems. I still have a lot to learn, but I feel much more comfortable approaching circuit design than I did at the beginning of the semester.
+
 
 ## BYU AIMS
 ![BYU Statue](/images/ecen-340/byu_aims.png)
@@ -197,3 +199,8 @@ This project has helped me connect circuit theory and simulation with physical i
 * **Character Building:**
 * **Leading to Lifelong Learning and Service:** Throughout my time in this class, I've been continually amazed and impressed by my classmates. During junior year, everyone has so many commitments. However, I've seen so many classmates stop what they are doing to tutor me. This is one of the primary reasons why I have been successful this year. In turn, I've tried to emmulate their actions. I've enjoyed turtoring my friends in their sophmore classes. I'm realizing that a fulfilling life is marked by having an outward focus.
 
+## AI Assistance Disclosure
+
+I used ChatGPT (OpenAI) to help organize and revise portions of this portfolio, improve technical explanations, and generate annotated FFT plots using Python from our original oscilloscope CSV measurements.
+
+I reviewed the writing to make sure it accurately represented my experience and checked the technical measurements against our laboratory results. The engineering design, physical circuit implementation, and testing were completed by me and my classmates.
