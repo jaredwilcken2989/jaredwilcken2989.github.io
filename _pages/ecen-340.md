@@ -9,7 +9,7 @@ author_profile: true
 
 This page documents selected circuit design and laboratory projects completed in ECEN 340 at Brigham Young University. My work includes circuit simulation, PCB design, hardware prototyping, and laboratory testing.
 
-## Laser-tag Reciever/Transmitter
+## Laser-tag Receiver/Transmitter
 
 ### Overview
 
@@ -17,7 +17,7 @@ For this project, I designed and simulated an optical receiver circuit using SPI
 
 My partner, Caden Smith, reviewed my PCB design. Then, we worked together to solder and test two boards. This project helped me better understand how a circuit progresses from simulation to a working physical design.
 
-### SPICE Simulation (Reciever Only)
+### SPICE Simulation (Receiver Only)
 
 <!-- IMAGE PLACEHOLDER 1: Replace the filename below with your SPICE screenshot. -->
 
@@ -29,10 +29,11 @@ My partner, Caden Smith, reviewed my PCB design. Then, we worked together to sol
 **Design and analysis**
 
 * **Objective:** Reduce noise from the power supply and surrounding environment while amplifying desired player frequencies.
-* **Design approach:** Combined a voltage divider with two active band-pass filters and an additional low-pass filter to shape the circuit's frequency response.
+* **My contribution:** I spent at least 15 hours developing and revising the receiver circuit in SPICE. I adjusted the filter corner frequencies to improve the passband and later changed component values to make the design practical to build.
+* **Design approach:** Combined a voltage divider with two active band-pass filters and an additional high-pass filter to shape the circuit's frequency response.
 * **Simulation:** Tested the circuit using multiple noise sources and analyzed the resulting signal. The simulated signal had a peak-to-peak voltage 0.4 V greater than that of the noise, which was greater than the 200mV requirement.
 * **Revision:** I later adjusted several component values to make the circuit practical to build, including changing a 47 mF capacitor to 1 mF. This isn't shown in the simulation above, but we ultimately used 1 mF capacitors.
-* **Key takeaway:** A reciever must account for source and environment noise while still amplifying the signal of interest.
+* **Key takeaway:** A receiver must account for source and environment noise while still amplifying the signal of interest.
 
 ### Breadboard Implementation and Testing
 
@@ -43,6 +44,7 @@ My partner, Caden Smith, reviewed my PCB design. Then, we worked together to sol
 **Design and Testing**
 
 * **Objective:** Build and test the receiver and transmitter circuits on a breadboard.
+* **My contribution:** I worked with my group to build and troubleshoot the receiver and transmitter circuits. I corrected a reversed photodiode and replaced a faulty LED before completing our testing.
 * **Implementation:** We built the receiver across two breadboards using MCP6002 operational amplifiers and a photodiode. The transmitter required surface-mount soldering an LED driver chip onto a breakout board.
 * **Receiver testing:** We tested the receiver at 1250 Hz, 2000 Hz, and 3636 Hz using oscilloscope data and FFT analysis. At a sampling rate of 100 kHz, the receiver achieved a signal-minus-noise magnitude of 0.333 V and a flatness value of 0.353, passing the required tests.
 * **Transmitter testing:** We measured the voltage across a 1 Ω sense resistor. The 2000 Hz FFT voltage-spectrum magnitude was approximately 77.6 mV, corresponding to a current-spectrum magnitude of 77.6 mA through the LED. This is not a measurement of average LED current.
@@ -147,7 +149,7 @@ $$
 \text{Flatness} = \frac{0.669 - 0.458}{(0.669 + 0.665 + 0.458)/3} \approx 0.353
 $$
 
-Our receiver passed the required signal-strength and flatness tests. I was especially pleased that our PCB performed almost identically to the breadboard, which achieved a signal-minus-noise magnitude of 0.333 V.
+Our receiver passed the required signal-strength and flatness tests. Our breadboard achieved a signal-minus-noise magnitude of 0.333 V, while our final PCB achieved 0.335 V. I was pleased that the PCB maintained nearly identical performance after manufacturing and assembly.
 
 ### Final PCB Assembly (Back)
 
@@ -184,7 +186,9 @@ This project has helped me connect circuit theory with physical implementation a
 
 **New Skills:** Through EC EN 340, I've learned how to simulate circuits in SPICE and troubleshoot them on a breadboard. I've also learned how to use KiCad to design a PCB and prepare it for manufacturing. At the beginning of the semester, I had very little experience with this process. Now, I've been able to take a circuit from simulation all the way to a working PCB.
 
-**Utilizing Feedback:** Based on feedback from my portfolio checkpoints, I added more quantitative measurements to demonstrate our circuit's performance. I also included annotated FFT plots from our oscilloscope data. In addition, I clarified my individual contributions so that employers could better understand what I worked on.
+**Utilizing Feedback:** Based on feedback from my portfolio checkpoints, I made several revisions to better demonstrate our circuit's performance. First, I added annotated FFT plots from our actual oscilloscope measurements. I also explained how we calculated the receiver's signal-minus-noise magnitude and frequency-response flatness. For the transmitter, I clarified how we used a 1 Ω sense resistor to infer the current-spectrum magnitude rather than directly measuring the average LED current.
+
+Furthermore, I made my individual contributions clearer throughout the portfolio. I also separated our PCB design and fabrication work from the electrical testing we completed after the boards arrived. These changes helped me better communicate what we accomplished and how we verified that our circuits worked.
 
 **Final Reflection:** I was especially pleased that our final PCB performed almost identically to our breadboard. Our receiver achieved a signal-minus-noise magnitude of 0.335 V and passed the required tests. More importantly, I've gained confidence in my ability to work through engineering problems. I still have a lot to learn, but I feel much more comfortable approaching circuit design than I did at the beginning of the semester.
 
@@ -195,7 +199,7 @@ This project has helped me connect circuit theory with physical implementation a
 ### Spiritually Strengthening
 Being a part of this class has been spiritually strengthening to me in a number of different ways. First, I've come to appreciate my connection with God more through difficult times. I've felt confidence and security in being grounded in a set of religious beliefs. I've also felt inspiration at times that has helped me complete projects. Lastly, I've come to appreciate my divine worth as a son of God more, knowing that this class is just a small snapshot of the learning that I will continue to do in this life and into eternity.
 ### Intellectually Enlarging
-This class has been intellectually enlarging because it has greatly grown my confidence in the design process. I've gained more tools to take things from theory to simulations to physical implementation, all the way to fabrication. Actually implementing this process through the laser tag board has been very enlightening. I feel like I have learned how to learn more, and my understanding has expanded.
+This class has been intellectually enlarging because it has greatly grown my confidence in the design process. I've gained more tools to take things from theory to simulations to physical implementation, all the way to fabrication. Actually implementing this process through the laser tag board has been very enlightening. For example, I've learned specific tools on how to troubleshoot SPICE simulations during the laser-tag lab. I've also learned how to use physical instrumentation to troublshoot circuits. All in all, I feel like I have learned how to learn more, and my understanding has expanded.
 ### Character Building
 This class has been beneficial for me because it's been very humbling. I realize that while I am a very capable engineer, I am far from the best, and that's OK. My goal isn't to be the best engineer, but to be a good human being who contributes to my God, my family, and my company. And perhaps a more important attribute than being the best academically is kindness. Being able to work as a team and slow down to love people often goes a lot farther than simply understanding deep conceptual issues. This class has taught me to never let a problem to be solved become more important than a person to be loved.
 ### Leading to Lifelong Learning and Service 
