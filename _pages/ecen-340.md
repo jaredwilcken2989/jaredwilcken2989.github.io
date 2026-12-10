@@ -182,7 +182,7 @@ This project has helped me connect circuit theory with physical implementation a
 
 **What I Learned:** One of the biggest things I learned was that engineering design is iterative. I spent at least 15 hours trying to get our SPICE simulation to meet the specifications. Even after getting a working simulation, we encountered problems when building the physical circuit. I realized that a successful simulation doesn't necessarily mean the circuit will work when built. There is still a lot of troubleshooting involved.
 
-**New Skills:** Through EC EN 340, I've learned how to simulate circuits in SPICE and troubleshoot them on a breadboard. I've also learned how to use KiCad to design a PCB and prepare it for manufacturing. At the beginning of the semester, I had very little experience with this process. Now, I've been able to take a circuit from simulation all the way to a working PCB.
+**New Skills:** Through ECEN 340, I've learned how to simulate circuits in SPICE and troubleshoot them on a breadboard. I've also learned how to use KiCad to design a PCB and prepare it for manufacturing. At the beginning of the semester, I had very little experience with this process. Now, I've been able to take a circuit from simulation all the way to a working PCB.
 
 **Utilizing Feedback:** Based on feedback from my portfolio checkpoints, I made several revisions to better demonstrate our circuit's performance. First, I added annotated FFT plots from our actual oscilloscope measurements. I also explained how we calculated the receiver's signal-minus-noise magnitude and frequency-response flatness. For the transmitter, I clarified how we used a 1 Ω sense resistor to infer the current-spectrum magnitude rather than directly measuring the average LED current.
 
